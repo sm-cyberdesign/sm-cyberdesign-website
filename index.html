@@ -473,6 +473,36 @@
     html:not([data-theme="dark"]) main .security-progress svg [stroke="#d6fb51"]{stroke:#d6fb51}
     html:not([data-theme="dark"]) main .security-progress svg [fill="#d6fb51"]{fill:#d6fb51}
   </style>
+  <style id="homepage-progressive-disclosure">
+    /* Equal-width stacked rectangles; reveal project options only on demand. */
+    .hero .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:var(--home-gap)}
+    .hero .hero-heading,.hero .hero-details>p:first-child,.hero .security-progress,.hero .interactive-studio{grid-column:1/-1;grid-row:auto}
+    .hero .hero-details>p:first-child{max-width:850px}
+    .hero .security-progress,.hero .studio-panel.interactive-studio{width:100%;min-width:0;min-height:0;max-width:none;height:auto;margin:0;align-self:start;border-radius:8px;box-shadow:none!important}
+    .hero .security-progress{justify-content:flex-start;gap:.75rem;padding:var(--home-card-pad)}
+    .hero .security-progress svg,.hero .security-stage-captions{max-width:600px}
+    .hero .studio-panel.interactive-studio{display:block;padding:0;overflow:visible}
+    .studio-disclosure-heading,.studio-option>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;cursor:pointer;list-style:none;color:var(--text);overflow-wrap:anywhere}
+    .studio-disclosure-heading::-webkit-details-marker,.studio-option>summary::-webkit-details-marker{display:none}
+    .studio-disclosure-heading{padding:var(--home-card-pad)}
+    .hero .interactive-studio .studio-disclosure-heading h2{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.2;margin:0;min-width:0}
+    .studio-disclosure-heading::after,.studio-option>summary::after{content:"";width:.65rem;height:.65rem;flex:0 0 .65rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:.25rem;align-self:center}
+    .interactive-studio[open]>.studio-disclosure-heading::after,.studio-option[open]>summary::after{transform:rotate(225deg)}
+    .studio-disclosure-content{padding:0 var(--home-card-pad) var(--home-card-pad);border-top:1px solid var(--line)}
+    .hero .interactive-studio .studio-hint{margin:1rem 0;font-size:1rem}
+    .studio-disclosure-options{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+    .studio-option{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+    .studio-option>summary{padding:.8rem 1rem;font-size:1rem;font-weight:650}
+    .studio-option[open]>summary{border-bottom:1px solid var(--line)}
+    .studio-option-body{padding:1rem}
+    .studio-option-body h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+    .hero .studio-option-body p{max-width:760px;margin:0 0 .5rem;line-height:1.65;font-size:1rem}
+    .hero .studio-option-body .studio-preview-link{width:auto;justify-content:flex-start;color:var(--sm-link);text-decoration:underline;font-size:.95rem;margin:0}
+    html:not([data-theme="dark"]) .studio-option>summary:hover,html:not([data-theme="dark"]) .studio-option[open]>summary{background:#EDF3EA}
+    html[data-theme="dark"] .studio-option>summary:hover,html[data-theme="dark"] .studio-option[open]>summary{background:var(--surface)}
+    .studio-disclosure-heading:focus-visible,.studio-option>summary:focus-visible{outline-offset:-4px}
+    @media(max-width:520px){.hero .studio-disclosure-heading{gap:.75rem}.studio-option>summary,.studio-option-body{padding:.8rem}.hero .security-progress figcaption{gap:.25rem}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -548,22 +578,40 @@
             </figure>
             </div>
           </div>
-          <aside class="studio-panel interactive-studio" aria-labelledby="studio-title">
-            <div class="studio-panel-top"><span>SM / Independent studio</span><span>Explore your next step</span></div>
-            <h2 id="studio-title">What can we help you improve?</h2>
-            <p class="studio-hint">Choose the area you’re working on.</p>
-            <div class="studio-choices" role="group" aria-label="Choose your project focus">
-              <button type="button" data-studio-focus="review" aria-pressed="false" aria-controls="studio-preview">Security Review</button>
-              <button type="button" data-studio-focus="website" aria-pressed="true" aria-controls="studio-preview">Website</button>
-              <button type="button" data-studio-focus="application" aria-pressed="false" aria-controls="studio-preview">Application</button>
-              <button type="button" data-studio-focus="handoff" aria-pressed="false" aria-controls="studio-preview">Handoff</button>
+          <details class="studio-panel interactive-studio" aria-labelledby="studio-title">
+            <summary class="studio-disclosure-heading">
+              <h2 id="studio-title">What can we help you improve?</h2>
+            </summary>
+            <div class="studio-disclosure-content">
+              <p class="studio-hint">Choose the area you’re working on to see how we can help.</p>
+              <div class="studio-disclosure-options">
+                <details class="studio-option" name="homepage-project-focus">
+                  <summary>Security Review</summary>
+                  <div class="studio-option-body"><h3>Security &amp; Privacy Reviews</h3><p>Review existing websites and workflows for unnecessary data collection, unclear permissions, and avoidable exposure. Get prioritized recommendations your team can act on.</p>
+                    <a class="studio-preview-link" href="services.html#security-advising">Explore this service <span aria-hidden="true">→</span></a>
+                  </div>
+                </details>
+                <details class="studio-option" name="homepage-project-focus">
+                  <summary>Website</summary>
+                  <div class="studio-option-body"><h3>Secure Websites</h3><p>Make it easy for customers to find information and get in touch. We design accessible pages, limit what forms collect, and review how submissions are handled.</p>
+                    <a class="studio-preview-link" href="services.html#service-website">Explore this service <span aria-hidden="true">→</span></a>
+                  </div>
+                </details>
+                <details class="studio-option" name="homepage-project-focus">
+                  <summary>Application</summary>
+                  <div class="studio-option-body"><h3>Secure Application Design</h3><p>Map sign-in, account recovery, and role permissions before development. Prototype key flows and make it clear what sensitive information is shared and with whom.</p>
+                    <a class="studio-preview-link" href="services.html#service-application">Explore this service <span aria-hidden="true">→</span></a>
+                  </div>
+                </details>
+                <details class="studio-option" name="homepage-project-focus">
+                  <summary>Handoff</summary>
+                  <div class="studio-option-body"><h3>Documentation &amp; Team Guidance</h3><p>Give your team practical launch checklists, configuration notes, and handoff guides so they know what to verify, who owns each task, and what to revisit as the site changes.</p>
+                    <a class="studio-preview-link" href="services.html#security-advising">Explore this service <span aria-hidden="true">→</span></a>
+                  </div>
+                </details>
+              </div>
             </div>
-            <div id="studio-preview" class="studio-preview" aria-live="polite" aria-atomic="true">
-              <span class="studio-preview-label">WEBSITE</span>
-              <h3>Secure Websites</h3><p>Make it easy for customers to find information and get in touch. We design accessible pages, limit what forms collect, and review how submissions are handled.</p>
-            </div>
-            <a class="studio-preview-link" href="services.html#service-website">Explore this service <span aria-hidden="true">→</span></a>
-          </aside>
+          </details>
         </div>
         <section class="seo-services" aria-labelledby="seo-services-title" style="padding:3rem 0"><div class="container"><h2 id="seo-services-title">Cybersecurity and Secure Design Services</h2><p>Explore practical services for businesses and professional teams.</p><div class="seo-service-grid"><a href="secure-websites.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Websites <span aria-hidden="true">→</span></a><a href="security-privacy-reviews.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Security & Privacy Reviews <span aria-hidden="true">→</span></a><a href="small-business-it-support.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">On-Demand IT Support <span aria-hidden="true">→</span></a><a href="secure-application-design.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Application Design <span aria-hidden="true">→</span></a><a href="it-documentation-training.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Documentation & Team Guidance <span aria-hidden="true">→</span></a></div><p style="margin-top:1.25rem"><a href="faq.html">Read frequently asked questions</a> · <a href="services.html#consultation">Book a free 20-minute consultation</a></p></div></section><div class="trust-row" aria-label="SM Cyber Design principles">
           <div class="trust-item"><strong>Security-first</strong><span>Protection considered from the start—not added at the end.</span></div>
@@ -847,42 +895,12 @@
   </script>
 <script>
 (function(){
-  const panel=document.querySelector('.interactive-studio');
-  if(!panel) return;
-  const choices=Array.from(panel.querySelectorAll('[data-studio-focus]'));
-  const preview=panel.querySelector('.studio-preview');
-  const label=preview.querySelector('.studio-preview-label');
-  const title=preview.querySelector('h3');
-  const description=preview.querySelector('p');
-  const link=panel.querySelector('.studio-preview-link');
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const data={
-    review:["SECURITY REVIEW","Security & Privacy Reviews","Review existing websites and workflows for unnecessary data collection, unclear permissions, and avoidable exposure. Get prioritized recommendations your team can act on.","Explore this service","services.html#security-advising"],
-    website:["WEBSITE","Secure Websites","Make it easy for customers to find information and get in touch. We design accessible pages, limit what forms collect, and review how submissions are handled.","Explore this service","services.html#service-website"],
-    application:["APPLICATION","Secure Application Design","Map sign-in, account recovery, and role permissions before development. Prototype key flows and make it clear what sensitive information is shared and with whom.","Explore this service","services.html#service-application"],
-    handoff:["HANDOFF","Documentation & Team Guidance","Give your team practical launch checklists, configuration notes, and handoff guides so they know what to verify, who owns each task, and what to revisit as the site changes.","Explore this service","services.html#security-advising"]
-  };
-  let transition;
-  choices.forEach(button=>button.addEventListener('click',()=>{
-    if(button.getAttribute('aria-pressed')==='true')return;
-    const item=data[button.dataset.studioFocus];
-    if(!item)return;
-    choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
-    label.textContent=item[0];title.textContent=item[1];description.textContent=item[2];
-    link.replaceChildren(document.createTextNode(item[3]+' '));
-    const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';link.appendChild(arrow);
-    link.setAttribute('href',item[4]);
-    if(transition)transition.cancel();
-    if(!motion.matches && typeof preview.animate==='function'){
-      transition=preview.animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
-    }
-  }));
   let observer;
   const entrances=new Set();
   function stopMotion(){
     if(!motion.matches)return;
     if(observer)observer.disconnect();
-    if(transition)transition.cancel();
     entrances.forEach(animation=>animation.cancel());entrances.clear();
   }
   if(motion.addEventListener)motion.addEventListener('change',stopMotion);
