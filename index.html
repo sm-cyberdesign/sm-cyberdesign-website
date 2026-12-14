@@ -364,20 +364,92 @@
   <link rel="stylesheet" href="assets/sm-unified-nav.css?v=3">
   <script src="assets/sm-theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/sm-theme.css?v=1">
-  <style>
-    /* Align the studio panel with the introduction, without a decorative shadow. */
-    .hero .interactive-studio{box-shadow:none!important;min-width:0}
-    @media(min-width:801px){
-      .hero .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);grid-template-rows:auto auto;row-gap:1.3rem;align-items:start}
-      .hero .hero-copy{display:contents}
-      .hero .hero-heading{grid-column:1;grid-row:1;min-width:0}
-      .hero .hero-details{grid-column:1;grid-row:2;min-width:0}
-      .hero .hero-details>p:first-child{margin-top:0}
-      .hero .interactive-studio{grid-column:2;grid-row:2;margin-top:0}
+  <style id="homepage-layout-v2">
+    /* Homepage only: shared content edges, consistent card geometry, fluid layout. */
+    main{--home-gap:clamp(1rem,2vw,1.5rem);--home-card-pad:clamp(1rem,2.2vw,1.5rem);--home-card-radius:18px}
+    main .container,.hero .container{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+    .hero{padding:clamp(2rem,4vw,3.5rem) 0 2.5rem}
+    .hero .hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:var(--home-gap);align-items:stretch}
+    .hero .hero-copy,.hero .hero-details{display:contents}
+    .hero .hero-heading{grid-column:1/-1;grid-row:1;min-width:0}
+    .hero h1{max-width:100%;font-size:clamp(2.5rem,5vw,4.25rem);line-height:1.08;text-wrap:balance}
+    .hero .hero-details>p:first-child{grid-column:1/-1;grid-row:2;max-width:760px;margin:0;line-height:1.65}
+    .hero .security-progress,.hero .interactive-studio{grid-row:3;width:100%;min-width:0;margin:0;padding:var(--home-card-pad);border:1px solid var(--line);border-radius:var(--home-card-radius);box-shadow:none!important}
+    .hero .security-progress{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:1rem;position:relative}
+    .hero .security-progress figcaption{margin:0;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem}
+    .security-progress-title{font-size:1rem}
+    .security-progress-note{font-size:.8125rem}
+    .security-progress svg{width:100%;height:auto;max-width:600px;margin-inline:auto}
+    .security-progress .stage-label,.security-progress .stage-detail{display:none}
+    .security-stage-captions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;text-align:center;max-width:600px;width:100%;margin-inline:auto}
+    .security-stage-captions strong{display:block;font-size:clamp(.75rem,1.3vw,.9375rem);color:var(--text);line-height:1.4}
+    .security-stage-captions small{display:block;font-size:.75rem;line-height:1.4;color:var(--muted);margin-top:.25rem;overflow-wrap:anywhere}
+    .hero .interactive-studio{grid-column:2;display:flex;flex-direction:column;align-self:stretch}
+    .hero .studio-panel-top{flex-wrap:wrap;gap:.5rem;padding-bottom:.75rem;letter-spacing:.07em;line-height:1.5}
+    .hero .interactive-studio h2{font-size:clamp(1.65rem,2.6vw,2.25rem);margin:.9rem 0 .25rem;line-height:1.15}
+    .hero .interactive-studio .studio-hint{margin:.25rem 0 .85rem}
+    .studio-choices button{min-width:0;overflow-wrap:anywhere}
+    .hero .studio-preview{min-height:0;margin-top:1rem;padding-top:.85rem;flex:1}
+    .hero .studio-preview h3{font-size:1.35rem}
+    .hero .studio-preview-link{margin-top:.5rem}
+    .hero .seo-services{padding:clamp(2rem,4vw,3rem) 0 0!important}
+    .hero .seo-services>.container{width:100%;max-width:none}
+    .seo-services h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2}
+    .seo-services .seo-service-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:var(--home-gap)!important}
+    .seo-service-grid>a{display:flex!important;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;min-height:72px;padding:1rem!important;border-radius:12px!important;line-height:1.4;overflow-wrap:anywhere}
+    .seo-service-grid>a>span{flex-shrink:0}
+    .hero .trust-row{margin-top:2rem;gap:0}
+    main>section{padding:clamp(3rem,5.5vw,4.5rem) 0}
+    main .section-head{gap:var(--home-gap);margin-bottom:clamp(1.5rem,3vw,2rem);align-items:start}
+    main .section-head>div,main .section-head>p{min-width:0}
+    main .services .section-head h2{max-width:none;white-space:normal}
+    main .service-grid,main .outcome-grid,main .ai-example-grid{gap:var(--home-gap);align-items:stretch}
+    main .service-grid>*{min-width:0}
+    main .service-link{display:flex}
+    main .service-card{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:var(--home-card-pad);border-radius:var(--home-card-radius)}
+    main .service-card h3{font-size:clamp(1.4rem,2.15vw,1.7rem);line-height:1.2;max-width:none}
+    main .service-card p{max-width:none}
+    main .service-action{margin-top:auto;padding-top:1rem;position:relative;border-top:0}
+    main .service-action:before{content:"";display:block;position:absolute;top:.5rem;left:0;right:0;border-top:1px solid var(--line)}
+    main #services .service-card p{margin-bottom:1rem}
+    main .client-layout,main .about-grid,main .contact-wrap{gap:clamp(1.5rem,4vw,3rem);align-items:start}
+    main .client-layout>*,main .about-grid>*,main .contact-wrap>*{min-width:0}
+    main .client-card,main .about .principle-panel,main .contact-card,main .outcome,main .ai-demo{border-radius:var(--home-card-radius)}
+    main .client-card,main .about .principle-panel,main .contact-card,main .outcome{padding:var(--home-card-pad);box-shadow:none}
+    main .outcome h3{line-height:1.4}
+    main .ai-demo{grid-template-columns:repeat(2,minmax(0,1fr))}
+    main .ai-demo-controls,main .ai-demo-output{min-width:0;padding:var(--home-card-pad)}
+    main .ai-demo-footer{gap:var(--home-gap)}
+    @media(min-width:1100px){
+      main #services .service-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
+      main #services .service-grid>.service-link{grid-column:span 2}
+      main #services .service-grid>.service-link:nth-last-child(2){grid-column:2/span 2}
+      main #services .service-grid>.service-link:last-child{grid-column:4/span 2}
+    }
+    @media(min-width:801px) and (max-width:1099px){
+      .seo-services .seo-service-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+      .seo-service-grid>a{grid-column:span 2}
+      .seo-service-grid>a:nth-last-child(2){grid-column:2/span 2}
+      .seo-service-grid>a:last-child{grid-column:4/span 2}
+      main #services .service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      main #services .service-grid>.service-link{grid-column:span 2}
+      main #services .service-grid>.service-link:last-child{grid-column:2/span 2}
     }
     @media(max-width:800px){
-      .hero .hero-grid{grid-template-columns:minmax(0,1fr)}
-      .hero .interactive-studio{margin-top:0}
+      .hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+      .hero .hero-heading,.hero .hero-details>p:first-child,.hero .security-progress,.hero .interactive-studio{grid-column:1;grid-row:auto}
+      .hero h1{text-wrap:initial}
+      .hero .security-progress{justify-content:flex-start}
+      .seo-services .seo-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .seo-service-grid>a:last-child{grid-column:1/-1}
+      main .section-head,main .client-layout,main .about-grid,main .contact-wrap,main .ai-demo{grid-template-columns:minmax(0,1fr)}
+      main .service-grid,main .outcome-grid{grid-template-columns:minmax(0,1fr)}
+      main .ai-demo-output{border-left:0;border-top:1px solid var(--line)}
+    }
+    @media(max-width:400px){
+      .seo-services .seo-service-grid{grid-template-columns:minmax(0,1fr)!important}
+      .seo-service-grid>a{min-height:56px}
+      .hero .studio-panel-top{flex-direction:column}
     }
   </style>
 </head>
@@ -418,7 +490,7 @@
                 <span class="security-progress-title">Security, step by step</span>
                 <span class="security-progress-note">An illustration of the approach</span>
               </figcaption>
-              <svg viewBox="0 0 600 152" role="img" aria-labelledby="security-progress-title security-progress-desc">
+              <svg viewBox="0 0 600 96" role="img" aria-labelledby="security-progress-title security-progress-desc">
                 <title id="security-progress-title">Review, build, and verify</title>
                 <desc id="security-progress-desc">A browser with a magnifying glass, a shield around code, and a checklist illustrate considering risks, protective design, and checks before handoff. A pink line moves through the three steps.</desc>
                 <path class="security-track" d="M100 46H500" fill="none"/>
@@ -450,6 +522,7 @@
                 <text class="stage-detail" x="300" y="134" text-anchor="middle">Design with care</text>
                 <text class="stage-detail" x="500" y="134" text-anchor="middle">Check &amp; document</text>
               </svg>
+              <div class="security-stage-captions" aria-hidden="true"><div><strong>01 / Review</strong><small>Consider risks</small></div><div><strong>02 / Build</strong><small>Design with care</small></div><div><strong>03 / Verify</strong><small>Check &amp; document</small></div></div>
             </figure>
             </div>
           </div>
@@ -470,7 +543,7 @@
             <a class="studio-preview-link" href="services.html#service-website">Explore this service <span aria-hidden="true">→</span></a>
           </aside>
         </div>
-        <section class="seo-services" aria-labelledby="seo-services-title" style="padding:3rem 0"><div class="container"><h2 id="seo-services-title">Cybersecurity and Secure Design Services</h2><p>Explore practical services for businesses and professional teams.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem"><a href="secure-websites.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Websites <span aria-hidden="true">→</span></a><a href="security-privacy-reviews.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Security & Privacy Reviews <span aria-hidden="true">→</span></a><a href="small-business-it-support.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">On-Demand IT Support <span aria-hidden="true">→</span></a><a href="secure-application-design.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Application Design <span aria-hidden="true">→</span></a><a href="it-documentation-training.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Documentation & Team Guidance <span aria-hidden="true">→</span></a></div><p style="margin-top:1.25rem"><a href="faq.html">Read frequently asked questions</a> · <a href="services.html#consultation">Book a free 20-minute consultation</a></p></div></section><div class="trust-row" aria-label="SM Cyber Design principles">
+        <section class="seo-services" aria-labelledby="seo-services-title" style="padding:3rem 0"><div class="container"><h2 id="seo-services-title">Cybersecurity and Secure Design Services</h2><p>Explore practical services for businesses and professional teams.</p><div class="seo-service-grid"><a href="secure-websites.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Websites <span aria-hidden="true">→</span></a><a href="security-privacy-reviews.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Security & Privacy Reviews <span aria-hidden="true">→</span></a><a href="small-business-it-support.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">On-Demand IT Support <span aria-hidden="true">→</span></a><a href="secure-application-design.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Application Design <span aria-hidden="true">→</span></a><a href="it-documentation-training.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Documentation & Team Guidance <span aria-hidden="true">→</span></a></div><p style="margin-top:1.25rem"><a href="faq.html">Read frequently asked questions</a> · <a href="services.html#consultation">Book a free 20-minute consultation</a></p></div></section><div class="trust-row" aria-label="SM Cyber Design principles">
           <div class="trust-item"><strong>Security-first</strong><span>Protection considered from the start—not added at the end.</span></div>
           <div class="trust-item"><strong>Human-centered</strong><span>Clear experiences designed around real people and real goals.</span></div>
           <div class="trust-item"><strong>Built for growth</strong><span>A strong foundation your brand can expand with confidently.</span></div>
