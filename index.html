@@ -361,7 +361,7 @@
   <link rel="stylesheet" href="assets/sm-hero-calm.css">
   <link rel="stylesheet" href="assets/sm-security-steps-loop.css">
 
-  <link rel="stylesheet" href="assets/sm-unified-nav.css?v=3">
+  <link rel="stylesheet" href="assets/sm-unified-nav.css?v=4">
   <script src="assets/sm-theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/sm-theme.css?v=1">
   <style id="homepage-layout-v2">
@@ -490,6 +490,7 @@
         <li><a href="blog.html">Blog</a></li>
         <li><a href="print-shop.html">Print</a></li>
         <li><a href="contact.html">Contact</a></li>
+      <li class="nav-mobile-cta"><a href="services.html#consultation">Request a call</a></li>
       </ul>
       <a class="btn btn-primary nav-cta" href="services.html#consultation">Request a call</a>
     </div>
@@ -755,6 +756,11 @@
   <script>
     const menuButton=document.getElementById('menuButton');
     const navLinks=document.getElementById('navLinks');
+    const closeSiteMenu=()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰'};
+    const desktopNav=window.matchMedia('(min-width:1101px)');
+    desktopNav.addEventListener('change',closeSiteMenu);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navLinks.classList.contains('open')){closeSiteMenu();menuButton.focus()}});
+
     menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuButton.textContent=open?'×':'☰'});
     navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰'}));
     document.getElementById('year').textContent=new Date().getFullYear();
