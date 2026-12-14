@@ -503,7 +503,23 @@
     .studio-disclosure-heading:focus-visible,.studio-option>summary:focus-visible{outline-offset:-4px}
     @media(max-width:520px){.hero .studio-disclosure-heading{gap:.75rem}.studio-option>summary,.studio-option-body{padding:.8rem}.hero .security-progress figcaption{gap:.25rem}}
   </style>
-</head>
+<style id="homepage-refinements">
+#seo-services-title,#services .section-head h2{text-align:center}
+#services .section-head>p,.seo-services>.container>p:first-of-type{margin-inline:auto;text-align:center}
+#process .process-grid{grid-template-columns:1fr;gap:.75rem}
+#process .step{border:1px solid var(--line);border-radius:8px;padding:0;background:var(--surface)}
+#process .step:before{display:none}
+#process .step summary{cursor:pointer;padding:1rem;font-weight:700;min-height:48px}
+#process .step p{padding:0 1rem 1rem}
+html:not([data-theme="dark"]) #ai-workflow-title>span{color:#79543b}
+html:not([data-theme="dark"]) .ai-demo-steps button{background:#fff;color:#17251b}
+html:not([data-theme="dark"]) .ai-demo-steps button[aria-pressed="true"]{background:#CDDCC7;color:#17251b;box-shadow:inset 3px 0 #79543b;border-color:#667E68}
+html:not([data-theme="dark"]) .ai-demo-review li{border-left-color:#79543b}
+html:not([data-theme="dark"]) .ai-demo-indicator{background:#79543b;box-shadow:none}
+html:not([data-theme="dark"]) .studio-option{background:#fff}
+html:not([data-theme="dark"]) .studio-option[open]>summary{background:#CDDCC7}
+main .contact-wrap{grid-template-columns:1fr}
+</style></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <nav class="sm-site-nav" aria-label="Main navigation">
@@ -566,14 +582,14 @@
                   <path d="M486 37L489 40L494 34M486 50L489 53L494 47M486 63L489 66L494 60" fill="none" stroke="#d6fb51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M500 38H515M500 51H515M500 64H511" stroke="#7e7884" stroke-width="2" stroke-linecap="round"/>
                 </g>
-                <text class="stage-label" x="100" y="112" text-anchor="middle">01 / Review</text>
-                <text class="stage-label" x="300" y="112" text-anchor="middle">02 / Build</text>
-                <text class="stage-label" x="500" y="112" text-anchor="middle">03 / Verify</text>
+                <text class="stage-label" x="100" y="112" text-anchor="middle">Review</text>
+                <text class="stage-label" x="300" y="112" text-anchor="middle">Build</text>
+                <text class="stage-label" x="500" y="112" text-anchor="middle">Verify</text>
                 <text class="stage-detail" x="100" y="134" text-anchor="middle">Consider risks</text>
                 <text class="stage-detail" x="300" y="134" text-anchor="middle">Design with care</text>
                 <text class="stage-detail" x="500" y="134" text-anchor="middle">Check &amp; document</text>
               </svg>
-              <div class="security-stage-captions" aria-hidden="true"><div><strong>01 / Review</strong><small>Consider risks</small></div><div><strong>02 / Build</strong><small>Design with care</small></div><div><strong>03 / Verify</strong><small>Check &amp; document</small></div></div>
+              <div class="security-stage-captions" aria-hidden="true"><div><strong>Review</strong><small>Consider risks</small></div><div><strong>Build</strong><small>Design with care</small></div><div><strong>Verify</strong><small>Check &amp; document</small></div></div>
             </figure>
             </div>
           </div>
@@ -687,10 +703,10 @@
       <div class="container">
         <div class="section-head"><div><p class="eyebrow">A lean process</p><h2>A clear path from idea to launch.</h2></div><p>We review your goals and risks, agree on the scope, and document the checks and next steps before handoff.</p></div>
         <div class="process-grid">
-          <article class="step"><span>01 / Discover</span><h3>Understand</h3><p>Clarify your audience, goals, challenges, and existing digital presence.</p></article>
-          <article class="step"><span>02 / Define</span><h3>Focus</h3><p>Shape priorities, scope, messaging, and the strongest path forward.</p></article>
-          <article class="step"><span>03 / Design</span><h3>Create</h3><p>Build and refine an accessible, brand-aligned experience.</p></article>
-          <article class="step"><span>04 / Deliver</span><h3>Launch</h3><p>Prepare a polished solution with practical guidance for what comes next.</p></article>
+          <details class="step"><summary>Plan</summary><p>Clarify your audience, goals, challenges, and existing digital presence.</p></details>
+          <details class="step"><summary>Focus</summary><p>Shape priorities, scope, messaging, and the strongest path forward.</p></details>
+          <details class="step"><summary>Create</summary><p>Build and refine an accessible, brand-aligned experience.</p></details>
+          <details class="step"><summary>Launch</summary><p>Prepare a polished solution with practical guidance for what comes next.</p></details>
         </div>
       </div>
     </section>
@@ -743,13 +759,13 @@
             <h3>A better contact form.</h3>
             <p>The brief: make it easier for a visitor to ask about a project.</p>
             <div class="ai-demo-steps" role="group" aria-label="Explore workflow stages">
-              <button type="button" data-ai-stage="0" aria-pressed="true" aria-controls="ai-demo-output"><span>01</span><strong>Explore with AI<small>Generate a starting point</small></strong></button>
-              <button type="button" data-ai-stage="1" aria-pressed="false" aria-controls="ai-demo-output"><span>02</span><strong>Apply human judgment<small>Question, check, and refine</small></strong></button>
-              <button type="button" data-ai-stage="2" aria-pressed="false" aria-controls="ai-demo-output"><span>03</span><strong>Improve the experience<small>Turn feedback into design</small></strong></button>
+              <button type="button" data-ai-stage="0" aria-pressed="true" aria-controls="ai-demo-output"><strong>Explore with AI<small>Generate a starting point</small></strong></button>
+              <button type="button" data-ai-stage="1" aria-pressed="false" aria-controls="ai-demo-output"><strong>Apply human judgment<small>Question, check, and refine</small></strong></button>
+              <button type="button" data-ai-stage="2" aria-pressed="false" aria-controls="ai-demo-output"><strong>Improve the experience<small>Turn feedback into design</small></strong></button>
             </div>
           </div>
           <div class="ai-demo-output" id="ai-demo-output" aria-live="polite" aria-atomic="true">
-            <div class="ai-demo-output-top"><span id="ai-demo-stage-label">01 / AI DRAFT</span><span class="ai-demo-indicator" aria-hidden="true"></span></div>
+            <div class="ai-demo-output-top"><span id="ai-demo-stage-label">AI DRAFT</span><span class="ai-demo-indicator" aria-hidden="true"></span></div>
             <h3 id="ai-demo-output-title">A starting point, ready for review.</h3>
             <p id="ai-demo-output-note">AI can suggest a form structure and initial copy. This example starts with more information than a first inquiry may need.</p>
             <div class="ai-demo-preview" id="ai-demo-preview"><span class="ai-demo-preview-label">Example draft</span><div class="ai-demo-field">Full name</div><div class="ai-demo-field">Email address</div><div class="ai-demo-field">Phone number · Company · Budget</div><span class="ai-demo-sample-button">Submit</span></div>
@@ -766,7 +782,7 @@
     <section class="contact" id="contact">
       <div class="container contact-wrap">
         <div><p class="eyebrow">Start a conversation</p><h2>What could work better for your business?</h2><p>Tell us what you’re building or what you’d like to improve. We’ll review your goals and suggest a practical next step.</p><div class="cta-actions" style="justify-content:flex-start"><a class="btn btn-primary" href="services.html#consultation">Request a free 20-min call <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="contact.html">Send a project inquiry</a></div></div>
-        <aside class="contact-card" aria-label="Project inquiry details"><strong>A useful first message includes</strong><p>Your business or organization, the service you need, your main challenge, and any timeline you have in mind.</p><a href="contact.html">Use the contact form →</a></aside>
+        
       </div>
       <div class="container print-note"><span>Bring your brand into the everyday with printed products and custom artwork.</span><a href="print-shop.html">Explore the Print Shop →</a></div>
     </section>
@@ -938,9 +954,9 @@
   const buttons=[...root.querySelectorAll('[data-ai-stage]')];
   const next=root.querySelector('#ai-demo-next');
   const stages=[
-    {label:'01 / AI DRAFT',title:'A starting point, ready for review.',note:'AI can suggest a form structure and initial copy. This example starts with more information than a first inquiry may need.',preview:'<span class="ai-demo-preview-label">Example draft</span><div class="ai-demo-field">Full name</div><div class="ai-demo-field">Email address</div><div class="ai-demo-field">Phone number · Company · Budget</div><span class="ai-demo-sample-button">Submit</span>',next:'See the human review'},
-    {label:'02 / HUMAN REVIEW',title:'Ask better questions before publishing.',note:'The review looks beyond appearance: what does a visitor need, what information is necessary, and what should be checked?',preview:'<span class="ai-demo-preview-label">Review notes</span><ul class="ai-demo-review"><li><strong>Privacy</strong>Do we need a phone number at first contact?</li><li><strong>Accessibility</strong>Use persistent labels and check keyboard access.</li><li><strong>Clarity</strong>Explain what happens after sending.</li><li><strong>Validation</strong>Check errors and the form’s actual delivery.</li></ul>',next:'See the refined concept'},
-    {label:'03 / REFINED CONCEPT',title:'Less friction. A clearer next step.',note:'The concept asks for essential contact details, explains the action, and leaves space for the project’s needs. Implementation still needs testing.',preview:'<span class="ai-demo-preview-label">Refined form concept</span><div class="ai-demo-field">Your name</div><div class="ai-demo-field">Email for my reply</div><div class="ai-demo-field">What would you like help with?</div><span class="ai-demo-sample-button refined">Send project inquiry →</span><p class="ai-demo-help">I’ll review your inquiry and reply by email.</p>',next:'Replay the walkthrough'}
+    {label:'AI DRAFT',title:'A starting point, ready for review.',note:'AI can suggest a form structure and initial copy. This example starts with more information than a first inquiry may need.',preview:'<span class="ai-demo-preview-label">Example draft</span><div class="ai-demo-field">Full name</div><div class="ai-demo-field">Email address</div><div class="ai-demo-field">Phone number · Company · Budget</div><span class="ai-demo-sample-button">Submit</span>',next:'See the human review'},
+    {label:'HUMAN REVIEW',title:'Ask better questions before publishing.',note:'The review looks beyond appearance: what does a visitor need, what information is necessary, and what should be checked?',preview:'<span class="ai-demo-preview-label">Review notes</span><ul class="ai-demo-review"><li><strong>Privacy</strong>Do we need a phone number at first contact?</li><li><strong>Accessibility</strong>Use persistent labels and check keyboard access.</li><li><strong>Clarity</strong>Explain what happens after sending.</li><li><strong>Validation</strong>Check errors and the form’s actual delivery.</li></ul>',next:'See the refined concept'},
+    {label:'REFINED CONCEPT',title:'Less friction. A clearer next step.',note:'The concept asks for essential contact details, explains the action, and leaves space for the project’s needs. Implementation still needs testing.',preview:'<span class="ai-demo-preview-label">Refined form concept</span><div class="ai-demo-field">Your name</div><div class="ai-demo-field">Email for my reply</div><div class="ai-demo-field">What would you like help with?</div><span class="ai-demo-sample-button refined">Send project inquiry →</span><p class="ai-demo-help">I’ll review your inquiry and reply by email.</p>',next:'Replay the walkthrough'}
   ];
   let current=0;
   function show(i){
