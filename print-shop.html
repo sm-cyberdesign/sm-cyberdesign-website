@@ -36,9 +36,10 @@
   
 .logo{display:flex!important;align-items:center!important;gap:.7rem!important;text-decoration:none!important;white-space:nowrap!important}.logo-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;overflow:hidden;flex-shrink:0}.logo-mark svg{width:100%;height:100%;display:block}.brand-lockup{display:flex;flex-direction:column;gap:.08rem;line-height:1.1}.logo .brand-name{font-family:"DM Serif Display",serif;font-size:1.25rem;font-weight:400;color:#111!important;letter-spacing:0}.logo .brand-tagline{font-family:Inter,system-ui,sans-serif;font-size:.68rem;font-style:italic;font-weight:500;color:#5f5860!important;letter-spacing:0;white-space:nowrap}
 </style>
-  <script src="https://cdn.shopify.com/storefront/web-components.js" defer></script>
   <link rel="stylesheet" href="studio.css?v=20261010-gray">
   <link rel="stylesheet" href="assets/sm-unified-nav.css?v=3">
+  <script src="assets/sm-theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/sm-theme.css?v=1">
 </head>
 <body>
   <nav class="sm-site-nav" aria-label="Main navigation">
@@ -61,52 +62,8 @@
   </nav>
   <main>
     <header class="hero"><div class="container"><span class="eyebrow">Print Shop</span><h1>Make your ideas tangible.</h1><p>Thoughtful designs for everyday use and memorable business moments. Explore printed apparel, stationery, drinkware, and more.</p></div></header>
-    <section aria-labelledby="collections-title"><div class="container"><div class="shop-actions"><div><h2 id="collections-title">Shop printed designs</h2><p class="intro">Choose an item and size here. Your cart stays on this page; secure payment opens in Shopify checkout.</p></div><button class="cart-toggle" type="button" onclick="document.getElementById('print-cart').showModal()">View cart</button></div>
-      <shopify-store store-domain="https://smcyberdesign.myshopify.com" country="US" language="en"></shopify-store>
-      <div class="product-grid">
-        <shopify-context type="product" handle="white-glossy-mug"><template>
-          <article class="product-card"><shopify-media query="product.featuredImage" width="480" height="480"></shopify-media>
-            <h3><shopify-data query="product.title"></shopify-data></h3><p>A glossy ceramic mug for everyday coffee or tea.</p>
-            <span class="price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
-            <shopify-variant-selector></shopify-variant-selector>
-            <button class="buy-button" type="button" onclick="document.getElementById('print-cart').addLine(event).showModal()">Add mug to cart</button>
-            <a href="https://smcyberdesign.myshopify.com/products/white-glossy-mug">View full details</a>
-          </article></template></shopify-context>
-        <shopify-context type="product" handle="threat-model-boxy-hoodie-for-security-engineers"><template>
-          <article class="product-card"><shopify-media query="product.featuredImage" width="480" height="480"></shopify-media>
-            <h3><shopify-data query="product.title"></shopify-data></h3><p>A relaxed hoodie with a threat model graphic.</p>
-            <span class="price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
-            <shopify-variant-selector></shopify-variant-selector>
-            <button class="buy-button" type="button" onclick="document.getElementById('print-cart').addLine(event).showModal()">Add hoodie to cart</button>
-            <a href="https://smcyberdesign.myshopify.com/products/threat-model-boxy-hoodie-for-security-engineers">View full details</a>
-          </article></template></shopify-context>
-        <shopify-context type="product" handle="unisex-hoodie-cybersecurity-in-mind"><template>
-          <article class="product-card"><shopify-media query="product.featuredImage" width="480" height="480"></shopify-media>
-            <h3><shopify-data query="product.title"></shopify-data></h3><p>A cozy hoodie with the Cybersecurity in mind design.</p>
-            <span class="price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
-            <shopify-variant-selector></shopify-variant-selector>
-            <button class="buy-button" type="button" onclick="document.getElementById('print-cart').addLine(event).showModal()">Add hoodie to cart</button>
-            <a href="https://smcyberdesign.myshopify.com/products/unisex-hoodie-cybersecurity-in-mind">View full details</a>
-          </article></template></shopify-context>
-        <shopify-context type="product" handle="tote-bag"><template>
-          <article class="product-card"><shopify-media query="product.featuredImage" width="480" height="480"></shopify-media>
-            <h3><shopify-data query="product.title"></shopify-data></h3><p>A roomy printed tote for everyday essentials.</p>
-            <span class="price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
-            <shopify-variant-selector></shopify-variant-selector>
-            <button class="buy-button" type="button" onclick="document.getElementById('print-cart').addLine(event).showModal()">Add tote to cart</button>
-            <a href="https://smcyberdesign.myshopify.com/products/tote-bag">View full details</a>
-          </article></template></shopify-context>
-        <shopify-context type="product" handle="unisex-hoodie"><template>
-          <article class="product-card"><shopify-media query="product.featuredImage" width="480" height="480"></shopify-media>
-            <h3><shopify-data query="product.title"></shopify-data></h3><p>An all-over print recycled unisex hoodie.</p>
-            <span class="price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></span>
-            <shopify-variant-selector></shopify-variant-selector>
-            <button class="buy-button" type="button" onclick="document.getElementById('print-cart').addLine(event).showModal()">Add hoodie to cart</button>
-            <a href="https://smcyberdesign.myshopify.com/products/unisex-hoodie">View full details</a>
-          </article></template></shopify-context>
-      </div>
-      <shopify-cart id="print-cart"></shopify-cart>
-      <h2>Print your own logo</h2><p class="intro">Tell us what you want printed. We’ll confirm the artwork and product options before your custom order is placed.</p>
+    <section aria-labelledby="collections-title"><div class="container"><div class="shop-actions"><div><h2 id="collections-title">Shop printed designs</h2><p class="intro"><strong>Online checkout is temporarily closed.</strong> Custom print inquiries are still welcome. Explore the options below and request apparel, mugs, cups, or other printed items.</p></div></div>
+      <h2>Print your own logo</h2><p class="intro">Tell us what you want printed. We’ll confirm availability, artwork, pricing, and delivery options before any order is agreed.</p>
       <div class="grid">
         <article class="card"><span class="icon" aria-hidden="true">T</span><h3>T-shirts &amp; hoodies</h3><p>Wear your brand on everyday apparel.</p><a href="contact.html?service=Custom%20apparel">Request apparel →</a></article>
         <article class="card"><span class="icon" aria-hidden="true">◡</span><h3>Mugs &amp; cups</h3><p>Put your logo on drinkware.</p><a href="contact.html?service=Custom%20drinkware">Request drinkware →</a></article>
@@ -116,7 +73,7 @@
     </div></section>
     <section class="stickers" id="stickers" aria-labelledby="stickers-title"><div class="container">
       <h2 id="stickers-title">Stickers for the human side of security</h2>
-      <p class="intro">Preview the new sticker collection, from laptop stickers to a four-design sheet. Online ordering is coming soon while we finalize sizes and printing. For a custom sticker order, send us your idea.</p>
+      <p class="intro">Preview the new sticker collection, from laptop stickers to a four-design sheet. Online ordering is currently paused. For a custom sticker inquiry, send us your idea.</p>
       <div class="sticker-grid">
         <article class="sticker-tile"><img src="sticker-assets/1h-trust-by-design.png" alt="Lime Trust by design sticker" loading="lazy"><h3>Trust by design</h3></article>
         <article class="sticker-tile"><img src="sticker-assets/2a-human-approved.png" alt="Magenta Human-Approved sticker" loading="lazy"><h3>Human-Approved</h3></article>
@@ -126,9 +83,9 @@
       <a class="sticker-cta" href="contact.html?service=Custom%20stickers">Request custom stickers →</a>
     </div></section>
     <section class="details" aria-labelledby="how-title"><div class="container"><h2 id="how-title">From idea to delivery</h2><div class="steps">
-      <div class="step"><strong>01 · Choose</strong>Select a ready-made design on this page, or request an item with your logo.</div>
+      <div class="step"><strong>01 · Choose</strong>Choose a product category and send us a custom print inquiry.</div>
       <div class="step"><strong>02 · Personalize</strong>For your logo, send the artwork details so we can prepare and confirm the print file.</div>
-      <div class="step"><strong>03 · Order</strong>Review your cart here and pay securely in Shopify checkout. Shipping is shown there.</div>
+      <div class="step"><strong>03 · Confirm</strong>We’ll confirm pricing, availability, and delivery details directly. Online checkout is currently closed.</div>
     </div></div></section>
   </main>
   <footer><div class="container">© <span id="year"></span> SM Cyber Design LLC</div></footer>

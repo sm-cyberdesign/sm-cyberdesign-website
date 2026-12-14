@@ -93,6 +93,8 @@
   <link rel="stylesheet" href="studio.css?v=20261010-gray">
 
   <link rel="stylesheet" href="assets/sm-unified-nav.css?v=3">
+  <script src="assets/sm-theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/sm-theme.css?v=1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -190,7 +192,7 @@
     if (customService) {
       document.getElementById('fSubject').value = 'Custom print request: ' + customService;
       document.getElementById('formSubjectField').value = 'Custom print request from SM Cyber Design site';
-      document.getElementById('fMsg').value = 'I would like ' + customService + ' with my logo.\n\nQuantity and sizes: \nLogo file link (if available): \nOther details: ';
+      document.getElementById('fMsg').value = 'I would like to inquire about ' + customService + '.\n\nItem and design idea: \nQuantity and sizes (if applicable): \nLogo or artwork (optional): \nDesired delivery timeline: ';
     }
     const packages = params.get('packages');
     if (packages) {
