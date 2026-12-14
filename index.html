@@ -452,6 +452,27 @@
       .hero .studio-panel-top{flex-direction:column}
     }
   </style>
+  <style id="homepage-sage-palette">
+    /* Replace gray homepage card surfaces with soft sage in light mode only. */
+    html:not([data-theme="dark"]) main{
+      --surface:#DFE9DB;
+      --line:#667E68;
+      --muted:#37483B;
+      --lime:#37483B;
+      --sm-link:#304F36;
+    }
+    html:not([data-theme="dark"]) main .ai-demo-preview{background:#EDF3EA}
+    html:not([data-theme="dark"]) main .ai-demo-sample-button{background:#CDDCC7;color:#111}
+    html:not([data-theme="dark"]) main .ai-demo-sample-button.refined{background:#d6fb51;color:#111}
+    html:not([data-theme="dark"]) main .studio-choices button[aria-pressed="true"]{background:#CDDCC7;color:var(--sm-link)}
+    html:not([data-theme="dark"]) main .ai-demo-steps button:hover:not([aria-pressed="true"]){background:#D3E0CF}
+    html:not([data-theme="dark"]) main .ai-demo-steps button[aria-pressed="true"]{background:#CDDCC7;border-color:var(--sm-link)}
+    html:not([data-theme="dark"]) main .ai-demo-steps button[aria-pressed="true"]>span{color:var(--sm-link)}
+    html:not([data-theme="dark"]) main .sm-motion-art .sm-frame{fill:var(--surface)}
+    /* Preserve bright accent strokes inside the dark illustration icons. */
+    html:not([data-theme="dark"]) main .security-progress svg [stroke="#d6fb51"]{stroke:#d6fb51}
+    html:not([data-theme="dark"]) main .security-progress svg [fill="#d6fb51"]{fill:#d6fb51}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
