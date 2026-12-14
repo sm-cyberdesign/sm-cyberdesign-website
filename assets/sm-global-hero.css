@@ -9,7 +9,7 @@
 .sm-global-hero .halo{animation:sm-global-halo 16s ease-in-out infinite}
 .sm-global-hero .bar{transform-box:fill-box;transform-origin:bottom;animation:sm-global-bar 16s ease-in-out infinite}
 .sm-global-hero .bar:nth-of-type(2n){animation-delay:-4s}
-.sm-global-hero figcaption{position:absolute;bottom:8px;left:14px;color:#aac5b6;font:11px system-ui,sans-serif;letter-spacing:.03em}
+.sm-global-hero figcaption{position:absolute;bottom:8px;left:14px;color:#aac5b6;font:11.5px system-ui,sans-serif;letter-spacing:.03em}
 @keyframes sm-global-flow{to{stroke-dashoffset:-240}}
 @keyframes sm-global-pulse{0%,100%{opacity:.5}30%,60%{opacity:1}75%{opacity:.5}}
 @keyframes sm-global-halo{0%,100%{opacity:.2}35%{opacity:.45}70%,88%{opacity:.22}}
