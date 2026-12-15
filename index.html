@@ -540,6 +540,15 @@ html:not([data-theme="dark"]) #ai-workflow-title>span.ai-question-mark{color:#00
 html[data-theme="dark"] #ai-workflow-title>span{color:#D1B4F0}
 html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--text)}
 </style>
+  <link rel="stylesheet" href="/assets/sonya.css?v=1">
+  <script defer src="/assets/sonya.js?v=1"></script>
+  <style id="process-centered">
+    #process .section-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;margin-inline:auto}
+    #process .section-head>div{width:100%;min-width:0;text-align:center}
+    #process .section-head :is(.eyebrow,h2){margin-inline:auto;text-align:center}
+    #process .section-head .sm-motion-art{display:block;width:min(100%,620px);height:auto;margin:1rem auto 0}
+    #process .section-head>p{width:100%;max-width:720px;margin:0 auto;text-align:center}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -809,33 +818,6 @@ html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--tex
     </section>
   </main>
 
-  <div id="chatWidget" class="chat-widget">
-    <button id="chatToggle" class="chat-fab" aria-expanded="false" aria-controls="chatPanel" aria-label="Open security &amp; design assistant">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-    </button>
-    <section id="chatPanel" class="chat-panel" role="dialog" aria-label="Security and design assistant" aria-hidden="true" hidden>
-      <header class="chat-header">
-        <div><strong>Site Assistant</strong><span>Quick answers on security &amp; design</span></div>
-        <button id="chatClose" aria-label="Close assistant" type="button">✕</button>
-      </header>
-      <div id="chatLog" class="chat-log" role="log" aria-live="polite">
-        <div class="chat-msg bot">Hi! I'm a quick-answer assistant covering common security and design questions — ask me something, or try a suggestion below.</div>
-      </div>
-      <div class="chat-chips" id="chatChips">
-        <button type="button" class="chip">Is my website secure?</button>
-        <button type="button" class="chip">What services do you offer?</button>
-        <button type="button" class="chip">How much does a website cost?</button>
-        <button type="button" class="chip">What's a strong password policy?</button>
-      </div>
-      <form id="chatForm" class="chat-form">
-        <label for="chatInput" class="sr-only">Ask a question</label>
-        <input id="chatInput" type="text" placeholder="Ask about security or design…" autocomplete="off">
-        <button type="submit" aria-label="Send">→</button>
-      </form>
-      <p class="chat-disclaimer">A lightweight FAQ assistant, not a live AI model — for anything specific, <a href="contact.html">contact our team</a>.</p>
-    </section>
-  </div>
-
   <footer><div class="container footer-inner"><p>© <span id="year"></span> SM Cyber Design LLC. Designed with clarity, accessibility, and security in mind.</p><div class="footer-links"><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="https://github.com/sm-cyberdesign" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
   <script>
     const menuButton=document.getElementById('menuButton');
@@ -849,86 +831,7 @@ html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--tex
     navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰'}));
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
-  <script>
-    (function(){
-      const KB = [
-        {kw:['secure','safe','is my website','website security'], a:"The essentials: HTTPS everywhere, two-factor authentication on admin and registrar accounts, regular patching of your CMS and plugins, parameterized database queries, and tested backups. I wrote a full walkthrough on the blog: <a href='website-security-fundamentals.html'>How to Make a Website Secure</a>."},
-        {kw:['service','offer','what do you do','what services'], a:"Secure website and application design, security and privacy reviews, and practical documentation for your team. See <a href='services.html'>Services & Pricing</a> to build a custom package."},
-        {kw:['cost','price','pricing','how much','quote'], a:"It depends on scope — packages range roughly $650 to $3,200 depending on what you combine. The <a href='services.html'>Services & Pricing</a> page has a quote builder that totals it up as you select."},
-        {kw:['password','2fa','mfa','multi-factor','multi factor'], a:"Use unique passwords per account (a password manager helps), and turn on multi-factor authentication everywhere it's offered — it's the single highest-leverage security control for most businesses."},
-        {kw:['phishing','scam','fake email','social engineering'], a:"Verify unusual or urgent requests (wire transfers, password resets, vendor changes) through a second channel you already trust — not by replying to the same email or call. More in the blog's <a href='ai-effect-on-security.html'>AI & Security</a> article."},
-        {kw:['accessible','accessibility','a11y','wcag'], a:"Accessible design means real color contrast, keyboard navigation, alt text on meaningful images, and semantic HTML so screen readers can make sense of the page — it's built into every site I design, not bolted on after."},
-        {kw:['backup','backups','restore'], a:"Back up regularly and actually test that a restore works — an untested backup is a hope, not a plan."},
-        {kw:['ux','design principle','good design','ui'], a:"Good UX starts with clarity: one primary action per screen, consistent patterns, and content that answers the visitor's actual question before asking anything of them. Security and usability aren't opposites when they're designed together from the start."},
-        {kw:['contact','talk','reach','email','get in touch'], a:"Best place is the <a href='contact.html'>contact page</a> — tell me your business, the service you need, and your timeline, and I'll follow up personally."},
-        {kw:['blog','article','read more','topics'], a:"The <a href='blog.html'>blog</a> covers website security fundamentals, AI and security, and specific technical topics like template injection and incident response frameworks."},
-        {kw:['ai','artificial intelligence','chatgpt','llm'], a:"AI is changing both sides of security — faster, more convincing attacks, but also faster detection and triage for defenders. See the <a href='ai-effect-on-security.html'>AI Effect on Security</a> article."},
-        {kw:['gdpr','privacy','data protection','ccpa'], a:"General principle: collect only what you need, encrypt sensitive data at rest, and know exactly where customer data lives and who can access it. For a specific compliance question, that's worth a direct conversation — <a href='contact.html'>reach out</a>."},
-        {kw:['who are you','about'], a:"SM Cyber Design helps businesses design accessible websites and apps, review how they handle customer information, and document security decisions."},
-        {kw:['hello','hi','hey'], a:"Hi there! Ask me about website security, accessible design, or what a project with SM Cyber Design looks like."}
-      ];
-      const FALLBACK = "I don't have a good answer for that one — it's worth a real conversation. <a href='contact.html'>contact our team</a>, or browse the <a href='blog.html'>blog</a> for related topics.";
 
-      function findAnswer(q){
-        const s = q.toLowerCase();
-        let best = null, bestScore = 0;
-        KB.forEach(entry => {
-          let score = 0;
-          entry.kw.forEach(k => { if (s.includes(k)) score += k.length; });
-          if (score > bestScore) { bestScore = score; best = entry; }
-        });
-        return best ? best.a : FALLBACK;
-      }
-
-      const toggle = document.getElementById('chatToggle');
-      const panel = document.getElementById('chatPanel');
-      const closeBtn = document.getElementById('chatClose');
-      const log = document.getElementById('chatLog');
-      const form = document.getElementById('chatForm');
-      const input = document.getElementById('chatInput');
-      const chips = document.getElementById('chatChips');
-
-      function openChat(){
-        panel.hidden = false;
-        panel.setAttribute('aria-hidden','false');
-        toggle.setAttribute('aria-expanded','true');
-        setTimeout(()=>input.focus(), 50);
-      }
-      function closeChat(){
-        panel.hidden = true;
-        panel.setAttribute('aria-hidden','true');
-        toggle.setAttribute('aria-expanded','false');
-        toggle.focus();
-      }
-      toggle.addEventListener('click', () => panel.hidden ? openChat() : closeChat());
-      closeBtn.addEventListener('click', closeChat);
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) closeChat(); });
-
-      function addMsg(text, who){
-        const div = document.createElement('div');
-        div.className = 'chat-msg ' + who;
-        div.innerHTML = text;
-        log.appendChild(div);
-        log.scrollTop = log.scrollHeight;
-      }
-
-      function ask(text){
-        if (!text.trim()) return;
-        addMsg(text.replace(/</g,'&lt;'), 'user');
-        chips.style.display = 'none';
-        setTimeout(() => addMsg(findAnswer(text), 'bot'), 350);
-      }
-
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        ask(input.value);
-        input.value = '';
-      });
-      chips.querySelectorAll('.chip').forEach(btn => {
-        btn.addEventListener('click', () => ask(btn.textContent));
-      });
-    })();
-  </script>
 <script>
 (function(){
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');

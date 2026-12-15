@@ -1,0 +1,38 @@
+/* Sonya: scoped styles, independent of page layout, responsive and keyboard accessible. */
+#sonyaWidget[hidden],#sonyaWidget [hidden],.sonya-restore[hidden]{display:none!important}
+#sonyaWidget{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;font:500 1rem/1.5 system-ui,sans-serif;color:var(--text,#111);max-width:calc(100% - 2rem)}
+#sonyaWidget *,#sonyaWidget *::before,#sonyaWidget *::after{box-sizing:border-box}
+#sonyaWidget button,.sonya-restore{font:inherit;cursor:pointer;min-height:44px;color:var(--text,#111);background:var(--paper,#fff);border:1px solid var(--line,#767980);border-radius:8px;padding:.5rem .7rem}
+#sonyaWidget button:focus-visible,.sonya-restore:focus-visible{outline:3px solid var(--sm-focus,#850060)!important;outline-offset:3px}
+#sonyaWidget .sonya-launch{display:grid;justify-items:center;gap:0;padding:.3rem .55rem .25rem;min-width:68px;background:var(--paper,#fff);border:1px solid var(--line,#767980);border-radius:14px;box-shadow:none;line-height:1.2;font-weight:700;font-size:.875rem}
+#sonyaWidget .sonya-launch svg{width:48px;height:59px;display:block;overflow:visible}
+#sonyaWidget .sonya-eye{transition:transform .12s ease-out}
+#sonyaWidget .sonya-panel{position:absolute;bottom:100%;right:0;width:min(390px,calc(100vw - 2rem));max-height:min(620px,calc(100dvh - 185px));overflow:auto;overscroll-behavior:contain;background:var(--paper,#fff);color:var(--text,#111);border:1px solid var(--line,#767980);border-radius:12px;box-shadow:0 8px 28px #0003;display:flex;flex-direction:column;margin:0 0 .6rem;padding:0;gap:.6rem}
+#sonyaWidget .sonya-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .85rem;background:#111;color:#fff;flex:none}
+#sonyaWidget .sonya-header strong{display:block;font-size:1.15rem;color:#fff}
+#sonyaWidget .sonya-header span{display:block;font-size:.875rem;color:#e6e6e6}
+#sonyaWidget .sonya-header button{background:#111;color:#fff;border-color:#aaa;min-width:44px;font-size:1.35rem;padding:.2rem}
+#sonyaWidget .sonya-log{min-height:90px;max-height:220px;overflow:auto;padding:.25rem .8rem;display:flex;flex-direction:column;gap:.65rem;flex:1 0 auto}
+#sonyaWidget .sonya-msg{margin:0;padding:.55rem .65rem;border-radius:8px;overflow-wrap:anywhere;font-size:.9375rem;color:var(--text,#111);background:var(--surface,#DFE9DB)}
+#sonyaWidget .sonya-user{align-self:flex-end;background:#4B246B;color:#fff}
+#sonyaWidget .sonya-msg a{color:var(--sm-link,#304f36);text-decoration:underline;text-underline-offset:.15em;font-weight:700}
+#sonyaWidget .sonya-chips,#sonyaWidget .sonya-settings{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .8rem}
+#sonyaWidget .sonya-chips button,#sonyaWidget .sonya-settings button{font-size:.875rem;line-height:1.3}
+#sonyaWidget .sonya-settings{padding-bottom:.8rem}
+#sonyaWidget .sonya-settings button[aria-pressed="true"]{border:2px solid var(--sm-link,#304f36)}
+#sonyaWidget .sonya-form{padding:0 .8rem;display:grid;gap:.3rem}
+#sonyaWidget .sonya-form label{font-size:.875rem;font-weight:700}
+#sonyaWidget .sonya-form>div{display:flex;gap:.4rem;min-width:0}
+#sonyaWidget .sonya-form input{min-width:0;width:100%;flex:1;border:1px solid var(--line,#767980);border-radius:8px;font:inherit;padding:.5rem .6rem;background:var(--paper,#fff);color:var(--text,#111);caret-color:var(--text,#111)}
+#sonyaWidget .sonya-form input::placeholder{color:var(--muted,#41454b);opacity:1}
+#sonyaWidget .sonya-form button{background:#d6fb51;color:#111;border-color:#596d12;font-weight:700}
+#sonyaWidget .sonya-note{margin:0;padding:0 .8rem;font-size:.875rem;color:var(--muted,#41454b)}
+#sonyaWidget .sonya-nudge{width:min(245px,calc(100vw - 2rem));display:flex;align-items:flex-start;gap:.3rem;background:var(--paper,#fff);border:1px solid var(--line,#767980);border-radius:10px;padding:.55rem .6rem;color:var(--text,#111)}
+#sonyaWidget .sonya-nudge p{margin:0;flex:1;font-size:.875rem;overflow-wrap:anywhere}
+#sonyaWidget .sonya-nudge button{min-width:44px;font-size:1.25rem;padding:.15rem}
+.sonya-restore{display:block;margin:.6rem auto 0;background:#000;color:#fff;border-color:#aaa}
+@media(hover:hover){#sonyaWidget button:hover{border-color:var(--sm-link,#304f36);text-decoration:underline}}
+@media(max-width:480px){#sonyaWidget{right:.75rem;bottom:max(.75rem,env(safe-area-inset-bottom));max-width:calc(100% - 1.5rem)}#sonyaWidget .sonya-panel{width:calc(100vw - 1.5rem);max-height:calc(100dvh - 180px)}#sonyaWidget .sonya-launch svg{width:39px;height:48px}#sonyaWidget .sonya-launch{min-width:58px}}
+@media(prefers-reduced-motion:reduce){#sonyaWidget *,#sonyaWidget *::before,#sonyaWidget *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){#sonyaWidget button,#sonyaWidget .sonya-panel,#sonyaWidget .sonya-nudge{border:1px solid ButtonText}#sonyaWidget .sonya-launch svg{forced-color-adjust:none}}
+@media print{#sonyaWidget,.sonya-restore{display:none!important}}
