@@ -362,8 +362,8 @@
   <link rel="stylesheet" href="assets/sm-security-steps-loop.css">
 
   <link rel="stylesheet" href="assets/sm-unified-nav.css?v=4">
-  <script src="assets/sm-theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/sm-theme.css?v=1">
+  <script src="assets/sm-theme.js?v=2"></script>
+  <link rel="stylesheet" href="assets/sm-theme.css?v=2">
   <style id="homepage-layout-v2">
     /* Homepage only: shared content edges, consistent card geometry, fluid layout. */
     main{--home-gap:clamp(1rem,2vw,1.5rem);--home-card-pad:clamp(1rem,2.2vw,1.5rem);--home-card-radius:18px}
@@ -396,8 +396,7 @@
     .hero .seo-services>.container{width:100%;max-width:none}
     .seo-services h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2}
     .seo-services .seo-service-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:var(--home-gap)!important}
-    .seo-service-grid>a{display:flex!important;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;min-height:72px;padding:1rem!important;border-radius:12px!important;line-height:1.4;overflow-wrap:anywhere}
-    .seo-service-grid>a>span{flex-shrink:0}
+    .seo-service-grid>a{display:flex!important;align-items:center;justify-content:flex-start;gap:.5rem;min-width:0;min-height:72px;padding:1rem!important;border-radius:12px!important;line-height:1.4;overflow-wrap:anywhere}
     .hero .trust-row{margin-top:2rem;gap:0}
     main>section{padding:clamp(3rem,5.5vw,4.5rem) 0}
     main .section-head{gap:var(--home-gap);margin-bottom:clamp(1.5rem,3vw,2rem);align-items:start}
@@ -532,6 +531,9 @@ main #contact .print-note span{color:var(--text);flex:1 1 18rem;min-width:0;over
 main #contact .print-note a{color:var(--sm-link);text-decoration:underline;flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
 @media(max-width:520px){main #contact .print-note{flex-direction:column;align-items:flex-start;padding:1rem}main #contact .print-note span{flex:auto}}
 </style>
+<style id="service-category-links">
+.seo-service-grid>a:hover,.seo-service-grid>a:focus-visible{text-decoration:underline!important;text-underline-offset:.2em;border-color:var(--sm-link)!important}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -641,7 +643,7 @@ main #contact .print-note a{color:var(--sm-link);text-decoration:underline;flex:
             </div>
           </details>
         </div>
-        <section class="seo-services" aria-labelledby="seo-services-title" style="padding:3rem 0"><div class="container"><h2 id="seo-services-title">Cybersecurity and Secure Design Services</h2><p>Explore practical services for businesses and professional teams.</p><div class="seo-service-grid"><a href="secure-websites.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Websites <span aria-hidden="true">→</span></a><a href="security-privacy-reviews.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Security & Privacy Reviews <span aria-hidden="true">→</span></a><a href="small-business-it-support.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">On-Demand IT Support <span aria-hidden="true">→</span></a><a href="secure-application-design.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Application Design <span aria-hidden="true">→</span></a><a href="it-documentation-training.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Documentation & Team Guidance <span aria-hidden="true">→</span></a></div><p style="margin-top:1.25rem"><a href="faq.html">Read frequently asked questions</a> · <a href="services.html#consultation">Book a free 20-minute consultation</a></p></div></section><div class="trust-row" aria-label="SM Cyber Design principles">
+        <section class="seo-services" aria-labelledby="seo-services-title" style="padding:3rem 0"><div class="container"><h2 id="seo-services-title">Cybersecurity and Secure Design Services</h2><p>Explore practical services for businesses and professional teams.</p><div class="seo-service-grid"><a href="secure-websites.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Websites</a><a href="security-privacy-reviews.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Security & Privacy Reviews</a><a href="small-business-it-support.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">On-Demand IT Support</a><a href="secure-application-design.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Secure Application Design</a><a href="it-documentation-training.html" style="display:block;padding:1.1rem;border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650">Documentation & Team Guidance</a></div><p style="margin-top:1.25rem"><a href="faq.html">Read frequently asked questions</a> · <a href="services.html#consultation">Book a free 20-minute consultation</a></p></div></section><div class="trust-row" aria-label="SM Cyber Design principles">
           <div class="trust-item"><strong>Security-first</strong><span>Protection considered from the start—not added at the end.</span></div>
           <div class="trust-item"><strong>Human-centered</strong><span>Clear experiences designed around real people and real goals.</span></div>
           <div class="trust-item"><strong>Built for growth</strong><span>A strong foundation your brand can expand with confidently.</span></div>
