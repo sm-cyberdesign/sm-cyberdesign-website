@@ -549,6 +549,17 @@ html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--tex
     #process .section-head .sm-motion-art{display:block;width:min(100%,620px);height:auto;margin:1rem auto 0}
     #process .section-head>p{width:100%;max-width:720px;margin:0 auto;text-align:center}
   </style>
+<style id="contact-inquiry-preview-style">
+/* Static, readable replacement for the unlabeled decorative form illustration.
+   The shared illustration script skips sections already containing sm-motion-art. */
+#contact #contact-inquiry-preview{box-sizing:border-box;display:grid;gap:.65rem;width:min(100%,620px);max-height:none;height:auto;margin:1.25rem auto;padding:clamp(.85rem,2.5vw,1.3rem);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;text-align:left;pointer-events:auto;overflow:visible}
+#contact #contact-preview-title{font-size:1.125rem;line-height:1.4;font-weight:700;color:var(--text);margin:0 0 .2rem}
+#contact .contact-preview-row{display:flex;align-items:flex-start;gap:.65rem;min-width:0;padding:.7rem .8rem;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+#contact .contact-preview-row>div{min-width:0;display:grid;gap:.12rem;overflow-wrap:anywhere}
+#contact .contact-preview-row strong{font-size:1rem;line-height:1.4;color:var(--text)}
+#contact .contact-preview-row>div>span{font-size:.9375rem;line-height:1.5;color:var(--muted)}
+#contact .contact-preview-check{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid var(--sm-link);border-radius:50%;font-size:1rem;font-weight:700;line-height:1;color:var(--sm-link)}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -811,7 +822,13 @@ html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--tex
 
     <section class="contact" id="contact">
       <div class="container contact-wrap">
-        <div><p class="eyebrow">Start a conversation</p><h2>What could work better for your business?</h2><p>Tell us what you’re building or what you’d like to improve. We’ll review your goals and suggest a practical next step.</p><div class="cta-actions" style="justify-content:flex-start"><a class="btn btn-primary" href="services.html#consultation">Request a free 20-min call <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="contact.html">Send a project inquiry</a></div></div>
+        <div><p class="eyebrow">Start a conversation</p><h2>What could work better for your business?</h2>
+<figure id="contact-inquiry-preview" class="sm-motion-art contact-inquiry-preview" aria-labelledby="contact-preview-title">
+  <figcaption id="contact-preview-title">What to include in your project inquiry</figcaption>
+  <div class="contact-preview-row"><span class="contact-preview-check" aria-hidden="true">✓</span><div><strong>Your goal</strong><span>What would you like to improve?</span></div></div>
+  <div class="contact-preview-row"><span class="contact-preview-check" aria-hidden="true">✓</span><div><strong>Your challenge</strong><span>What isn't working well today?</span></div></div>
+  <div class="contact-preview-row"><span class="contact-preview-check" aria-hidden="true">✓</span><div><strong>Your timeline</strong><span>When would you like to get started?</span></div></div>
+</figure><p>Tell us what you’re building or what you’d like to improve. We’ll review your goals and suggest a practical next step.</p><div class="cta-actions" style="justify-content:flex-start"><a class="btn btn-primary" href="services.html#consultation">Request a free 20-min call <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="contact.html">Send a project inquiry</a></div></div>
         
       </div>
       <div class="container print-note"><span>Bring your brand into the everyday with printed products and custom artwork.</span><a href="print-shop.html">Explore the Print Shop →</a></div>
