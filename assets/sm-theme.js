@@ -20,7 +20,7 @@
     svg.setAttribute('width','32');
     svg.setAttribute('height','32');
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d','M20.9 14.1A9 9 0 0 1 9.9 3.1 9.1 9.1 0 1 0 20.9 14.1Z');
+    path.setAttribute('d','M12 2 14.9 8.6 22 9.4 16.7 14.2 18.2 21.3 12 17.6 5.8 21.3 7.3 14.2 2 9.4 9.1 8.6Z');
     path.setAttribute('fill','currentColor');
     svg.append(path);button.append(svg);
     function sync(){
