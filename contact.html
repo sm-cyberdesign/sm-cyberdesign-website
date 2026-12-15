@@ -95,6 +95,15 @@
   <link rel="stylesheet" href="assets/sm-unified-nav.css?v=5">
   <script src="assets/sm-theme.js?v=4"></script>
   <link rel="stylesheet" href="assets/sm-theme.css?v=4">
+  <style id="contact-page-spacing">
+    /* Contact page only: remove compounded hero, section and form spacing. */
+    #main > .pg-hero{padding:clamp(.5rem,1.25vw,1rem) 0 .75rem}
+    #main > .pg-hero .eyebrow{margin:0 0 .6rem;font-size:.8rem}
+    #main > .pg-hero h1 + p{margin-top:.85rem}
+    #main > section{padding:0}
+    #main .contact-layout{padding:1rem 0 clamp(2rem,4vw,3.5rem);gap:clamp(1.25rem,3vw,2.5rem)}
+    @media(max-width:800px){#main .contact-layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
