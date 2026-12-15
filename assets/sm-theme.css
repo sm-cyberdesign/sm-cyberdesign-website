@@ -75,26 +75,31 @@ html:not([data-theme="dark"]) .service-action{border-color:var(--line)}
 html:not([data-theme="dark"]) .chat-header span{color:#ddd}
 body>nav[aria-label="Main navigation"] .nav-links a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:5px}
 
-/* Icon-only hanging moon with an accessible, invisible 48px activation area. */
+/* Icon-only hanging star with an accessible, invisible 48px activation area. */
 body > .sm-theme-rail{box-sizing:border-box;width:100%;background:var(--paper);color:var(--text);margin:0;padding:0;position:relative;z-index:1}
 .sm-theme-rail-inner{box-sizing:border-box;width:min(1120px,calc(100% - 2rem));margin:0 auto;display:flex;justify-content:flex-end;padding:10px 0 0;min-width:0}
-.sm-theme-toggle.sm-theme-hanging{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:#4B246B;cursor:pointer;box-shadow:none;transition:none;overflow:visible}
+.sm-theme-toggle.sm-theme-hanging{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:#111111;cursor:pointer;box-shadow:none;transition:none;overflow:visible}
 .sm-theme-toggle.sm-theme-hanging::before{content:"";position:absolute;top:-10px;left:calc(50% - 1px);height:18px;width:2px;background:currentColor;pointer-events:none}
 .sm-theme-hanging svg{display:block;width:32px;height:32px;flex:none;pointer-events:none}
-html[data-theme="dark"] .sm-theme-toggle.sm-theme-hanging,body>footer .sm-theme-toggle.sm-theme-hanging{color:#F4E4AC;background:transparent;border:0}
+html[data-theme="dark"] .sm-theme-toggle.sm-theme-hanging,body>footer .sm-theme-toggle.sm-theme-hanging{color:#FFD600;background:transparent;border:0}
 body>footer .sm-theme-toggle.sm-theme-hanging::before{display:none}
 @media(hover:hover) and (pointer:fine){
-  html:not([data-theme="dark"]) .sm-theme-rail .sm-theme-hanging:hover{color:#6D398F}
-  html[data-theme="dark"] .sm-theme-hanging:hover{color:#FFF5D5}
+  html:not([data-theme="dark"]) .sm-theme-rail .sm-theme-hanging:hover{color:#111111}
+  html[data-theme="dark"] .sm-theme-hanging:hover{color:#FFD600}
 }
 .sm-theme-toggle.sm-theme-hanging:focus-visible{outline:3px solid var(--sm-focus)!important;outline-offset:3px!important}
-@keyframes sm-moon-gentle-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* Two slow color cycles, with a persistent contrasting outline in both themes. */
+.sm-theme-hanging{--star-rest:#111111;--star-alternate:#FFD600;--star-outline:#111111}
+html[data-theme="dark"] .sm-theme-hanging,body>footer .sm-theme-hanging{--star-rest:#FFD600;--star-alternate:#111111;--star-outline:#FFD600}
+.sm-theme-hanging svg path{fill:var(--star-rest);stroke:var(--star-outline);stroke-width:1.25;stroke-linejoin:round}
+@keyframes sm-star-color-pulse{0%,100%{fill:var(--star-rest)}50%{fill:var(--star-alternate)}}
 @media(prefers-reduced-motion:no-preference){
-  .sm-theme-hanging svg{animation:sm-moon-gentle-pulse 1.8s ease-in-out 2}
+  .sm-theme-hanging svg path{animation:sm-star-color-pulse 2.2s ease-in-out 2}
 }
-@media(prefers-reduced-motion:reduce){.sm-theme-hanging,.sm-theme-hanging svg{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sm-theme-hanging,.sm-theme-hanging svg,.sm-theme-hanging svg path{animation:none!important;transition:none!important}}
 @media(forced-colors:active){
   .sm-theme-toggle.sm-theme-hanging{forced-color-adjust:auto;color:ButtonText;background:ButtonFace}
+  .sm-theme-hanging svg path{fill:ButtonText;stroke:ButtonText;animation:none!important}
   .sm-theme-toggle.sm-theme-hanging::before{background:ButtonText}
   .sm-theme-toggle.sm-theme-hanging:focus-visible{outline-color:Highlight!important}
 }
