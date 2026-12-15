@@ -42,6 +42,24 @@
   <link rel="stylesheet" href="assets/sm-theme.css?v=4">
   <link rel="stylesheet" href="/assets/sonya.css?v=1">
   <script defer src="/assets/sonya.js?v=1"></script>
+  <style id="print-category-icons">
+    /* Compact product illustrations use the site's line-art style, not external images. */
+    main>.hero{padding:clamp(.75rem,2vw,1.5rem) 0 1.75rem}
+    main>.hero h1{margin:.4rem 0 .65rem}
+    main>.hero p{margin:.5rem 0 0;max-width:900px;color:var(--muted)}
+    main section{padding:clamp(1.75rem,3vw,2.75rem) 0}
+    main .intro{margin-bottom:1.25rem}
+    main .grid .card{min-height:170px;padding:clamp(1rem,2vw,1.5rem);gap:.55rem;min-width:0;border-radius:12px}
+    html:not([data-theme="dark"]) main .grid .card{background:#DFE9DB;border-color:#667E68;color:#111}
+    .print-card-head{width:100%;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem}
+    main .grid .card .print-card-head h3{margin:0;font-size:1.25rem;line-height:1.35;flex:1 1 10rem;min-width:0;overflow-wrap:anywhere}
+    .print-category-icons{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;color:var(--sm-link);max-width:100%}
+    .print-category-icons svg{width:30px;height:30px;flex:none;display:block}
+    main .grid .card p{line-height:1.6;font-size:1rem}
+    main .grid .card a{min-height:44px;display:inline-flex;align-items:center;padding:.45rem 0 0;color:var(--sm-link);text-decoration:underline;text-underline-offset:.15em}
+    html:not([data-theme="dark"]) main .grid .card .print-category-icons,html:not([data-theme="dark"]) main .grid .card a{color:#304F36}
+    @media(max-width:480px){.print-card-head{gap:.5rem}.print-category-icons svg{width:27px;height:27px}main .grid .card{min-height:0}}
+  </style>
 </head>
 <body>
   <nav class="sm-site-nav" aria-label="Main navigation">
@@ -67,10 +85,10 @@
     <section aria-labelledby="collections-title"><div class="container"><div class="shop-actions"><div><h2 id="collections-title">Shop printed designs</h2><p class="intro"><strong>Online checkout is temporarily closed.</strong> Custom print inquiries are still welcome. Explore the options below and request apparel, mugs, cups, or other printed items.</p></div></div>
       <h2>Print your own logo</h2><p class="intro">Tell us what you want printed. We’ll confirm availability, artwork, pricing, and delivery options before any order is agreed.</p>
       <div class="grid">
-        <article class="card"><span class="icon" aria-hidden="true">T</span><h3>T-shirts &amp; hoodies</h3><p>Wear your brand on everyday apparel.</p><a href="contact.html?service=Custom%20apparel">Request apparel →</a></article>
-        <article class="card"><span class="icon" aria-hidden="true">◡</span><h3>Mugs &amp; cups</h3><p>Put your logo on drinkware.</p><a href="contact.html?service=Custom%20drinkware">Request drinkware →</a></article>
-        <article class="card"><span class="icon" aria-hidden="true">✦</span><h3>Caps &amp; socks</h3><p>Make your logo part of the outfit.</p><a href="contact.html?service=Custom%20accessories">Request accessories →</a></article>
-        <article class="card"><span class="icon" aria-hidden="true">▣</span><h3>Business cards, notebooks &amp; pens</h3><p>Branded essentials for meetings and events.</p><a href="contact.html?service=Custom%20stationery">Request stationery →</a></article>
+        <article class="card"><div class="print-card-head"><h3>T-shirts &amp; hoodies</h3><div class="print-category-icons" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 3 6l-2 5 5 2 2-3v11h8V10l2 3 5-2-2-5-5-3a4 4 0 0 1-8 0Z"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5c0-2 2-4 4-4s4 2 4 4l-1 3 5 2 2 10-4 1-2-7v8H8v-8l-2 7-4-1 2-10 5-2-1-3Z"/><path d="m9 8 3 3 3-3M10 12v3m4-3v3M9 19l1-3h4l1 3"/></svg></div></div><p>Wear your brand on everyday apparel.</p><a href="contact.html?service=Custom%20apparel">Request apparel →</a></article>
+        <article class="card"><div class="print-card-head"><h3>Mugs &amp; cups</h3><div class="print-category-icons" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h14v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5ZM17 7h2a3 3 0 0 1 0 6h-2M6 2h8"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h14l-2 14H7L5 7Zm-1 0h16M7 4h10l1 3M12 4l3-3M8 12h8"/></svg></div></div><p>Put your logo on drinkware.</p><a href="contact.html?service=Custom%20drinkware">Request drinkware →</a></article>
+        <article class="card"><div class="print-card-head"><h3>Caps &amp; socks</h3><div class="print-category-icons" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14a9 9 0 0 1 18 0v2H3v-2Zm18 2 2 3H12l-4-3M12 5v11"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2h8v12l-6 7c-2 2-5 2-7 0s-1-4 1-6l4-4V2Zm0 4h8M6 14l5 5"/></svg></div></div><p>Make your logo part of the outfit.</p><a href="contact.html?service=Custom%20accessories">Request accessories →</a></article>
+        <article class="card"><div class="print-card-head"><h3>Business cards, notebooks, pens &amp; tags</h3><div class="print-category-icons" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="7" cy="11" r="2"/><path d="M4.5 15c0-2 5-2 5 0M12 10h7m-7 4h6"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="16" height="20" rx="2"/><path d="M9 2v20M3 6h4M3 10h4M3 14h4M3 18h4M12 8h6m-6 4h6"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 21 1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1Zm12-16 4 4M4 16l4 4"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4h9l11 11-7 7L4 11 2 4Z"/><circle cx="7" cy="8" r="1.5"/></svg></div></div><p>Branded essentials for meetings and events, including printed hang tags and gift tags. Availability confirmed on inquiry.</p><a href="contact.html?service=Custom%20stationery">Request stationery →</a></article>
       </div>
     </div></section>
     <section class="stickers" id="stickers" aria-labelledby="stickers-title"><div class="container">
