@@ -534,6 +534,12 @@ main #contact .print-note a{color:var(--sm-link);text-decoration:underline;flex:
 <style id="service-category-links">
 .seo-service-grid>a:hover,.seo-service-grid>a:focus-visible{text-decoration:underline!important;text-underline-offset:.2em;border-color:var(--sm-link)!important}
 </style>
+<style id="ai-heading-colors">
+html:not([data-theme="dark"]) #ai-workflow-title>span{color:#4B246B}
+html:not([data-theme="dark"]) #ai-workflow-title>span.ai-question-mark{color:#000}
+html[data-theme="dark"] #ai-workflow-title>span{color:#D1B4F0}
+html[data-theme="dark"] #ai-workflow-title>span.ai-question-mark{color:var(--text)}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -766,7 +772,7 @@ main #contact .print-note a{color:var(--sm-link);text-decoration:underline;flex:
     <section class="ai-workflow" id="ai-workflow" aria-labelledby="ai-workflow-title">
       <div class="container">
         <p class="eyebrow">AI-assisted. Human-reviewed.</p>
-        <h2 id="ai-workflow-title">How do I use <span>AI?</span></h2>
+        <h2 id="ai-workflow-title">How do I use <span>AI</span><span class="ai-question-mark">?</span></h2>
         <p class="ai-demo-intro">From a first idea to a clearer experience. Explore how AI supports the draft—and how human judgment shapes what comes next.</p>
         <div class="ai-demo" aria-label="Interactive AI workflow example">
           <div class="ai-demo-controls">
