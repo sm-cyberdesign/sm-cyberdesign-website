@@ -66,9 +66,10 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 
-    .blog-hero{padding:4.5rem 0 1rem}
-    .blog-hero p{font-size:clamp(1.05rem,1.8vw,1.2rem);color:var(--muted);max-width:640px;margin-top:1.2rem}
-    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding:2.5rem 0 5rem}
+    .blog-hero{padding:clamp(.75rem,2vw,1.5rem) 0 .75rem}
+    .blog-hero p{font-size:clamp(1.05rem,1.8vw,1.2rem);color:var(--muted);max-width:640px;margin-top:.8rem}
+    .blog-hero .eyebrow{margin-top:0;margin-bottom:.6rem}
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding:1.25rem 0 5rem}
     .blog-card{display:flex;flex-direction:column;gap:.7rem;background:white;border:1.5px solid var(--line);border-radius:20px;padding:1.6rem;text-decoration:none;color:var(--ink);transition:.2s ease}
     .blog-card:hover{border-color:var(--vivid);transform:translateY(-3px);box-shadow:0 8px 26px rgba(219,0,161,.1)}
     .blog-card h2{font-size:1.15rem;margin:0}
