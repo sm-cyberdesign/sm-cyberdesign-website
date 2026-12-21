@@ -202,6 +202,17 @@
   <link rel="stylesheet" href="assets/sm-theme.css?v=4">
   <link rel="stylesheet" href="/assets/sonya.css?v=1">
   <script defer src="/assets/sonya.js?v=1"></script>
+  <style id="services-hero-compact">
+    .pg-hero{padding:1.25rem 0 .75rem}
+    .service-hero-intro-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1rem,3vw,2rem);align-items:center;margin-top:.65rem}
+    .service-hero-intro-row .hero-intro{max-width:780px;margin:0}
+    .service-hero-intro-row .hero-actions{margin:0;justify-content:flex-end}
+    .service-hero-intro-row .hero-actions .btn{white-space:nowrap}
+    #security-advising{padding:1rem 0 2.5rem}
+    #security-advising h2{margin:0 0 .9rem}
+    #security-advising .ai-example-grid{margin-top:0}
+    @media(max-width:700px){.service-hero-intro-row{grid-template-columns:minmax(0,1fr);gap:.75rem}.service-hero-intro-row .hero-actions{justify-content:flex-start}.service-hero-intro-row .hero-actions .btn{white-space:normal}#security-advising{padding-top:.8rem}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -228,9 +239,11 @@
       <div class="container">
         <p class="eyebrow">Services &amp; pricing</p>
         <h1>Secure Design <span class="accent">Services</span></h1>
-        <p class="hero-intro">We help businesses with on-demand IT support, secure websites and apps, and security and privacy reviews. Use the quote builder for listed packages or request a consultation to discuss support or custom work.</p>
-        <div class="hero-actions">
-          <a class="btn btn-secondary" href="#consultation">Request a free 20-min call</a>
+        <div class="service-hero-intro-row">
+          <p class="hero-intro">We help businesses with on-demand IT support, secure websites and apps, and security and privacy reviews. Use the quote builder for listed packages or request a consultation to discuss support or custom work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="#consultation">Request a free 20-min call</a>
+          </div>
         </div>
       </div>
     </header>
